@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spendenkampagne für die Kantine am Herder in Leipzig-Connewitz. Unterstützt von NaMi – Nachbarschaftliches Miteinander e. V.">
+  <title>Fundraiskantine – Kantine am Herder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#start" class="logo">Fundraiskantine</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="#fortschritt">Fortschritt</a>
+      <a href="#Projekt">Das Projekt</a>
+      <a href="#essenmarken">Soli-Essenmarken</a>
+      <a href="#spenden">Spenden</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section id="start" class="hero">
+    <div class="container">
+      <p class="kicker">NaMi – Nachbarschaftliches Miteinander e. V. (in Gründung)</p>
+      <h1>Eine Kantine für Connewitz – <span class="accent">gemeinsam an einem Tisch</span></h1>
+      <p class="lead">
+        Die Kantine am Herder soll ein offener Ort für gute, bezahlbare Essen im Viertel werden –
+        und ein Raum, in dem Nachbarschaft stattfindet. Dafür brauchen wir Küchenausstattung und Inventar.
+        Hilf mit, damit der erste Topf bald kocht!
+      </p>
+      <a href="#spenden" class="btn btn-primary">Jetzt spenden</a>
+      <a href="#Projekt" class="btn btn-secondary">Mehr über das Projekt</a>
+    </div>
+  </section>
+
+  <section id="fortschritt" class="section progress-section"
+          data-goal="50000" data-current="0" data-donors="0" data-deadline="2027-06-30">
+    <div class="container">
+      <h2>Spendenstand</h2>
+      <div class="progress-bar" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-label" id="progressLabel" aria-live="polite"></p>
+      <div class="progress-stats">
+        <div class="stat">
+          <span class="stat-value" id="statCurrent"></span>
+          <span class="stat-caption">gesammelt</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statGoal"></span>
+          <span class="stat-caption">Spendenziel</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statDonors"></span>
+          <span class="stat-caption">Unterstützer:innen</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statDays"></span>
+          <span class="stat-caption">Tage übrig</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="Projekt" class="section">
+    <div class="container">
+      <h2>Das Projekt</h2>
+      <p>
+        Die <strong>Kantine am Herder</strong> entsteht im Herzen von Leipzig-Connewitz. Getragen wird sie von
+        <strong>NaMi – Nachbarschaftliches Miteinander e. V.</strong>, einem Verein, der gerade eingetragen wird.
+        Unser Ziel: frische, günstige Küche für alle im Viertel – vom Studierenden bis zur Rentnerin,
+        vom Nachbarn bis zur Streetworkerin.
+      </p>
+      <h3>Wofür wir die Spenden brauchen</h3>
+      <ul class="feature-list">
+        <li><strong>Küchenausstattung:</strong> Herde, Kühlschrank, Vorbereitungstische, Kleingeräte</li>
+        <li><strong>Inventar für den Gastraum:</strong> Tische, Stühle, Geschirr, Besteck</li>
+        <li><strong>Solida Küche:</strong> Grundstock an Vorräten und Verbrauchsmaterial für den Start</li>
+      </ul>
+      <h3>Kooperation: Kochprojekt „Gemeinsam an einem Tisch“</h3>
+      <p>
+        Einmal pro Woche wird die Kantine zum Workshop-Ort: Zusammen mit dem
+        <strong>Machtlos e. V.</strong> kochen wohnungslose junge Erwachsene (18–27 Jahre) gemeinsam,
+        essen gemeinsam und lernen dabei alles von der Rezeptplanung bis zum Erntebesuch beim Bio-Gemüsebetrieb.
+        Das Kochprojekt wird über eigene Fördermittel finanziert – deine Spende auf dieser Seite
+        fließt in die Ausstattung der Kantine, von der beide profitieren.
+      </p>
+    </div>
+  </section>
+
+  <section id="essenmarken" class="section section-alt">
+    <div class="container">
+      <h2>Soli-Essenmarken</h2>
+      <p>
+        Unser Spendenformat fürs Viertel: Eine <strong>Soli-Essenmarke kostet 17 €</strong> –
+        <strong>10 €</strong> finanzieren eine warme Mahlzeit für jemanden, der sie braucht,
+        <strong>7 €</strong> gehen in den Inventarfonds für die Kantine.
+      </p>
+      <p>
+        Die Marken liegen offen in der Kantine aus: Wer kann, kauft eine Marke mit –
+        wer braucht, löst sie für ein Essen ein. Ganz ohne Papierkram und Fragen.
+      </p>
+      <p class="marken-callout">17 € = 1 warme Mahlzeit + 7 € für die Kantine</p>
+    </div>
+  </section>
+
+  <section id="spenden" class="section">
+    <div class="container">
+      <h2>Spenden</h2>
+      <p>Jeder Betrag hilft – ob 5 €, 50 € oder eine ganze Soli-Essenmarke.</p>
+
+      <h3>Per Überweisung</h3>
+      <div class="bank-details">
+        <p><strong>NaMi – Nachbarschaftliches Miteinander e. V.</strong></p>
+        <p>Verwendungszweck: <strong>Spende Fundraiskantine</strong></p>
+        <p>IBAN: <code data-copy>DE00 0000 0000 0000 0000 00</code>
+          <button class="copy-btn" data-copy-target="DE00 0000 0000 0000 0000 00">kopieren</button></p>
+        <p>BIC: <code data-copy>XXXXXXXXXXX</code>
+          <button class="copy-btn" data-copy-target="XXXXXXXXXXX">kopieren</button></p>
+      </div>
+      <p class="placeholder-note">Hinweis: IBAN und BIC werden nach Vereinseintragung ersetzt.</p>
+
+      <h3>Per PayPal</h3>
+      <p><a class="btn btn-primary" href="https://paypal.me/PLACEHOLDER" target="_blank" rel="noopener">Über PayPal spenden</a></p>
+
+      <p class="placeholder-note">
+        NaMi – Nachbarschaftliches Miteinander e. V. ist als gemeinnütziger Verein in Gründung;
+        Registernummer und Freistellungsbescheid folgen nach Eintragung.
+      </p>
+    </div>
+  </section>
+
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <h2>Häufige Fragen</h2>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">Wohin geht meine Spende genau?<span class="faq-icon"></span></button>
+        <div class="faq-answer">
+          <p>In die Ausstattung der Kantine am Herder: Küchengeräte, Gastraum-Inventar und den Startvorrat.
+          Die laufenden Personalkosten des Kochprojekts „Gemeinsam an einem Tisch“ werden separat über
+          Fördermittel (u. a. Fernsehlotterie) finanziert.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">Wie funktioniert die Soli-Essenmarke?<span class="faq-icon"></span></button>
+        <div class="faq-answer">
+          <p>17 € pro Marke: 10 € werden zu einer warmen Mahlzeit, 7 € fließen in den Inventarfonds.
+          Marken liegen in der Kantine aus – kaufen, mitgeben oder einlösen, ganz unkompliziert.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">Bekomme ich eine Spendenbescheinigung?<span class="faq-icon"></span></button>
+        <div class="faq-answer">
+          <p>Sobald die Gemeinnützigkeit des Vereins anerkannt ist, stellen wir gerne Zuwendungsbestätigungen aus.
+          Bis dahin bitte Kontakt aufnehmen – wir finden eine Lösung.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">Kann ich auch Zeit, Material oder Know-how beitragen?<span class="faq-icon"></span></button>
+        <div class="faq-answer">
+          <p>Sehr gerne! Ob Küchenhilfe, Second-Hand-Inventar oder handwerkliche Unterstützung:
+          Schreib uns unter <a href="#kontakt">Kontakt</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="section">
+    <div class="container">
+      <h2>Kontakt</h2>
+      <p>
+        NaMi – Nachbarschaftliches Miteinander e. V. (in Gründung)<br>
+        Kantine am Herder, Leipzig-Connewitz
+      </p>
+      <p>E-Mail: <a href="mailto:kontakt@nami-kantine.example">kontakt@nami-kantine.example</a></p>
+      <p class="placeholder-note">Impressum mit Anschrift und Registernummer folgt nach Vereinseintragung.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 NaMi – Nachbarschaftliches Miteinander e. V. (in Gründung) · Kantine am Herder, Leipzig-Connewitz</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
