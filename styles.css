@@ -285,7 +285,7 @@ h2 {
   inset: 0;
   background: url("leika-haus-cutout.png") no-repeat calc(50% + 12cm) bottom;
   background-size: min(58%, 680px) auto;
-  opacity: 0.5;
+  opacity: 0.4;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 78%);
   mask-image: linear-gradient(to bottom, black 35%, transparent 78%);
