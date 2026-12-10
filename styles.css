@@ -195,6 +195,7 @@ h2 {
 .hero .btn {
   background: var(--accent);
   color: var(--text);
+  border: 2px solid var(--primary);
 }
 
 .hero .btn:hover {
