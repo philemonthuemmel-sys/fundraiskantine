@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kantine am Herder – Alle Links</title>
-<meta name="description" content="Alle Wege, die Kantine am Herder (NaMi e. V., Leipzig-Connewitz) zu unterstützen: Spenden, Soli-Essenmarken, Direktkredite, Merch.">
+<title>Kantine am Herder – Links</title>
+<meta name="description" content="Kantine am Herder (NaMi e. V., Leipzig-Connewitz): Instagram, Spendenkampagne und Kontakt.">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -48,17 +48,25 @@
   <h1>Kantine am Herder</h1>
   <p class="sub">NaMi – Nachbarschaftliches Miteinander e. V. · Leipzig-Connewitz</p>
   <div class="link-list">
-    <a class="btn btn-accent" href="index.html#spenden">❤️ Jetzt spenden</a>
-    <a class="btn" href="index.html#spenden">🍽 Soli-Essenmarke kaufen (17 €)</a>
-    <a class="btn btn-outline" href="index.html#spenden">💶 Direktkredit anbieten</a>
-    <a class="btn btn-outline" href="index.html#merch">🧢 Merch-Shop ansehen</a>
-    <a class="btn btn-outline" href="index.html">🏠 Zur Website</a>
-    <a class="btn btn-outline" href="https://www.instagram.com/kantineamherder" target="_blank" rel="noopener">📸 Instagram folgen</a>
+    <a class="btn btn-accent" href="index.html">❤️ Zur Spendenkampagne</a>
+    <a class="btn btn-outline" href="https://www.instagram.com/kantine.am.herder/" target="_blank" rel="noopener">📸 Instagram folgen</a>
+    <a class="btn btn-outline" id="kontakt" href="#kontakt">✉️ Kontakt: <span id="kontakt-adresse"></span></a>
   </div>
   <p class="links-footer">
     <a href="index.html#impressum">Impressum</a> ·
     <a href="index.html#datenschutz">Datenschutz</a>
   </p>
 </main>
+<script>
+  // E-Mail-Adresse wird erst im Browser zusammengesetzt,
+  // damit sie nicht einfach aus dem Quelltext kopiert werden kann.
+  (function () {
+    var teile = ["kan" + "tine", "pos" + "teo", "de"];
+    var at = String.fromCharCode(64);
+    var adresse = teile[0] + at + teile[1] + "." + teile[2];
+    document.getElementById("kontakt-adresse").textContent = adresse;
+    document.getElementById("kontakt").href = "mai" + "lto:" + adresse;
+  })();
+</script>
 </body>
 </html>
