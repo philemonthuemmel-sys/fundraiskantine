@@ -103,6 +103,11 @@ h2 {
   color: var(--primary);
 }
 
+.main-nav .btn,
+.main-nav .btn:hover {
+  color: #fff;
+}
+
 .btn {
   display: inline-block;
   background: var(--primary);
