@@ -122,13 +122,21 @@ updatePaypalCta();
 
 const soliRow = document.getElementById("soliAmountRow");
 const soliCta = document.getElementById("soliCta");
+const soliFreeWrap = document.getElementById("soliFreeWrap");
+const soliFreeInput = document.getElementById("soliFreeAmount");
 
 if (soliRow && soliCta) {
   const soliButtons = soliRow.querySelectorAll(".amount-btn");
   const updateSoli = () => {
     const active = soliRow.querySelector(".amount-btn.active");
-    const n = active ? Number(active.dataset.amount) : 1;
-    const total = n * 17;
+    let n = 1;
+    if (active && active.dataset.amount === "free") {
+      const v = soliFreeInput ? soliFreeInput.value.trim() : "";
+      n = v && Number(v) >= 1 ? Math.floor(Number(v)) : 1;
+    } else if (active) {
+      n = Number(active.dataset.amount);
+    }
+    const total = n * 20;
     soliCta.href = paypalBase + "/" + total;
     soliCta.textContent = n + "× Soli-Essenmarke – " + total + " € über PayPal";
   };
@@ -136,9 +144,11 @@ if (soliRow && soliCta) {
     btn.addEventListener("click", () => {
       soliButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
+      if (soliFreeWrap) soliFreeWrap.hidden = btn.dataset.amount !== "free";
       updateSoli();
     });
   });
+  if (soliFreeInput) soliFreeInput.addEventListener("input", updateSoli);
   const soliDefault = soliRow.querySelector('.amount-btn[data-amount="1"]');
   if (soliDefault) soliDefault.classList.add("active");
   updateSoli();
