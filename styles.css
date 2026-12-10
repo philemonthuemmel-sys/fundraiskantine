@@ -502,7 +502,9 @@ code {
 .merch-item img {
   width: 100%;
   max-width: 220px;
+  min-height: 200px;
   height: auto;
+  object-fit: contain;
 }
 
 .merch-item span {
