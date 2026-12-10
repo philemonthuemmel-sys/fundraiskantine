@@ -287,8 +287,8 @@ h2 {
   background-size: min(58%, 680px) auto;
   opacity: 0.4;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
-  mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 78%);
+  mask-image: linear-gradient(to bottom, black 35%, transparent 78%);
 }
 
 #kampagne .container {
