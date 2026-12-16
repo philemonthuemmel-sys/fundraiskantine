@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bestellen – Fundraiskantine</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <style>
+    .order-card { background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(57,32,120,0.12); padding: 1.8rem; margin-bottom: 1.4rem; }
+    .order-card h3 { color: #392078; font-size: 1.1rem; margin-bottom: 1rem; }
+    .order-card label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem; }
+    .order-card input, .order-card select, .order-card textarea { padding: 0.65rem 0.8rem; border: 1.5px solid rgba(57,32,120,0.25); border-radius: 8px; font: inherit; background: #fff; }
+    .order-card input:focus, .order-card select:focus, .order-card textarea:focus { outline: 2px solid #f2a72e; border-color: #f2a72e; }
+    .order-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .order-row label { margin-bottom: 0; }
+    .order-total { background: rgba(242,167,46,0.14); border-radius: 10px; padding: 0.9rem 1.1rem; font-weight: 700; color: #392078; margin: 0.5rem 0 1.2rem; display: flex; justify-content: space-between; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #f2a72e; color: #251c33; font-weight: 800; font-size: 0.85rem; margin-right: 0.5rem; }
+    .hp { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <main class="section" id="bestellen">
+    <div class="container narrow">
+      <p><a href="index.html">&larr; Zurück zur Kampagne</a></p>
+      <h1>Bestellen</h1>
+      <p class="section-intro">Soli-Essenmarken &amp; Merch der Kantine am Herder – NaMi e.&nbsp;V.</p>
+
+      <form id="bestellung" action="https://api.formdall.de/api/v1/f/BII3P3C7LmwOwDg4kJ7SsbZzlYYJdrEQeibNNCm" method="POST">
+
+        <div class="order-card">
+          <h3><span class="step-num">1</span>Was möchtest du bestellen?</h3>
+          <label>Soli-Essenmarken à 20&nbsp;€ (zzgl. 1,15&nbsp;€ Porto)
+            <input type="number" id="marken" name="marken" min="0" max="100" value="0" inputmode="numeric">
+          </label>
+          <label>Merch – T-Shirt à 15&nbsp;€
+            <input type="number" id="tshirt" name="tshirt" min="0" max="20" value="0" inputmode="numeric">
+          </label>
+          <label>Merch – Geschirrtuch à 12&nbsp;€
+            <input type="number" id="geschirrtuch" name="geschirrtuch" min="0" max="20" value="0" inputmode="numeric">
+          </label>
+          <label>Merch – Kochschürze à 25&nbsp;€
+            <input type="number" id="kochschuerze" name="kochschuerze" min="0" max="20" value="0" inputmode="numeric">
+          </label>
+          <label>Merch – Basecap à 20&nbsp;€
+            <input type="number" id="basecap" name="basecap" min="0" max="20" value="0" inputmode="numeric">
+          </label>
+          <div class="order-total"><span>Gesamtsumme</span><span id="summe">0,00&nbsp;€</span></div>
+        </div>
+
+        <div class="order-card">
+          <h3><span class="step-num">2</span>Deine Daten</h3>
+          <label>Name *
+            <input type="text" name="name" required>
+          </label>
+          <div class="order-row">
+            <label>Straße &amp; Nr. *
+              <input type="text" name="strasse" required>
+            </label>
+            <label>PLZ *
+              <input type="text" name="plz" required inputmode="numeric" pattern="[0-9]{5}">
+            </label>
+          </div>
+          <label>Ort *
+            <input type="text" name="ort" required>
+          </label>
+          <label>E-Mail-Adresse *
+            <input type="email" name="_replyto" required>
+          </label>
+          <label>Telefon (freiwillig, für Rückfragen zur Lieferung)
+            <input type="tel" name="telefon">
+          </label>
+        </div>
+
+        <div class="order-card">
+          <h3><span class="step-num">3</span>Bezahlung</h3>
+          <label>Wie möchtest du zahlen?
+            <select name="zahlung">
+              <option value="PayPal">PayPal (wir schicken dir einen Zahlungslink)</option>
+              <option value="Überweisung">Banküberweisung (wir schicken dir die Kontodaten)</option>
+            </select>
+          </label>
+          <label>Anmerkung (optional)
+            <textarea name="nachricht" rows="3"></textarea>
+          </label>
+        </div>
+
+        <button class="btn" type="submit">Bestellung absenden</button>
+        <p class="hint">Mit dem Absenden stimmst du der Verarbeitung deiner Daten zur Auftragsabwicklung zu (siehe <a href="index.html#datenschutz">Datenschutzerklärung</a>). Keine Weitergabe an Dritte außer Zahlungsdienstleister und Versand. Lieber per E-Mail bestellen? Schreib uns an kantine@posteo.de.</p>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Neue Bestellung über die Website">
+      </form>
+    </div>
+  </main>
+  <script>
+    var preise = { marken: 20, tshirt: 15, geschirrtuch: 12, kochschuerze: 25, basecap: 20 };
+    function rechne() {
+      var total = 0;
+      Object.keys(preise).forEach(function (id) {
+        total += (parseInt(document.getElementById(id).value, 10) || 0) * preise[id];
+      });
+      var s = total.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " €";
+      if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) s += " + Porto";
+      document.getElementById("summe").textContent = s;
+    }
+    document.querySelectorAll("input[type=number]").forEach(function (el) { el.addEventListener("input", rechne); });
+    var p = new URLSearchParams(window.location.search).get("artikel");
+    if (p && document.getElementById(p)) { document.getElementById(p).value = 1; }
+    rechne();
+    document.getElementById("bestellung").addEventListener("submit", function (e) {
+      var total = 0;
+      Object.keys(preise).forEach(function (id) { total += parseInt(document.getElementById(id).value, 10) || 0; });
+      if (total < 1) { e.preventDefault(); alert("Bitte wähle mindestens einen Artikel aus."); }
+    });
+  </script>
+</body>
+</html>
