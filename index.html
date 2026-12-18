@@ -42,7 +42,7 @@
   </section>
 
   <section class="section" id="fortschritt"
-           data-goal="50000" data-current="0" data-donors="0">
+           data-goal="50000" data-current="0" data-donors="0" data-dk-goal="25000" data-dk-current="0" data-dk-lenders="0">
     <div class="container">
       <h2>Unser Fortschritt</h2>
       <div class="progress-card">
@@ -59,6 +59,27 @@
         <div class="progress-meta">
           <div><strong id="donorCount">0</strong><span>Unterstützende</span></div>
           <div><strong id="amountLeft">0 €</strong><span>fehlen noch</span></div>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <h3 style="margin-top:0">Direktkredite</h3>
+        <p class="progress-label" style="margin:0.2rem 0 0.8rem">Geliehenes Geld von Privatpersonen – sichert die Küchenausstattung, bis Fördermittel anlaufen.</p>
+        <div class="progress-numbers">
+          <div>
+            <span class="progress-current" id="dkCurrent">0 €</span>
+            <span class="progress-label">von <span id="dkGoal">0 €</span> zugesagt</span>
+          </div>
+          <span class="progress-percent" id="dkPercent">0 %</span>
+        </div>
+        <div class="progress" id="dkBarWrap" role="progressbar" aria-label="Direktkredit-Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-bar" id="dkBar"></div>
+        </div>
+        <div class="progress-meta">
+          <div><strong id="dkLenderCount">0</strong><span>Direktkreditgeber:innen</span></div>
+          <div><strong id="dkAmountLeft">0 €</strong><span>fehlen noch</span></div>
+        </div>
+      </div>
         </div>
       </div>
     </div>
@@ -307,6 +328,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

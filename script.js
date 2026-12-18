@@ -58,6 +58,33 @@ if (progressSection) {
   observer.observe(wrap);
 }
 
+if (progressSection) {
+  const dkGoal = Number(progressSection.dataset.dkGoal) || 0;
+  const dkCurrent = Number(progressSection.dataset.dkCurrent) || 0;
+  const dkLenders = Number(progressSection.dataset.dkLenders) || 0;
+  const dkPercent = dkGoal > 0 ? Math.min(100, Math.round((dkCurrent / dkGoal) * 100)) : 0;
+
+  document.getElementById("dkCurrent").textContent = formatEuro(dkCurrent);
+  document.getElementById("dkGoal").textContent = formatEuro(dkGoal);
+  document.getElementById("dkPercent").textContent = dkPercent + " %";
+  document.getElementById("dkLenderCount").textContent = dkLenders.toLocaleString("de-DE");
+  document.getElementById("dkAmountLeft").textContent = formatEuro(Math.max(0, dkGoal - dkCurrent));
+
+  const dkBar = document.getElementById("dkBar");
+  const dkWrap = document.getElementById("dkBarWrap");
+  dkWrap.setAttribute("aria-valuenow", String(dkPercent));
+
+  const dkObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        dkBar.style.width = dkPercent + "%";
+        dkObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+  dkObserver.observe(dkWrap);
+}
+
 document.querySelectorAll(".copy-btn").forEach((btn) => {
   btn.addEventListener("click", async () => {
     const target = document.getElementById(btn.dataset.copyTarget);
