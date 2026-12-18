@@ -155,8 +155,9 @@ h2 {
 }
 
 .hero-logo {
-  height: 7.85cm;
+  height: auto;
   width: auto;
+  max-width: min(92%, 480px);
   background: #fff;
   border-radius: 0.85cm;
   padding: 0.5cm 0.9cm;
@@ -654,9 +655,6 @@ code {
     background: var(--text);
   }
 
-  .hero-logo {
-    height: 6.1cm;
-  }
 
   #kampagne::before {
     background-size: min(90%, 455px) auto;
@@ -714,7 +712,6 @@ code {
   .hero { padding: 3.2rem 0 4.2rem; }
   .hero h1 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
   .lead { font-size: 1.02rem; }
-  .hero-logo { height: 4.2cm; }
   .progress-card { padding: 0.9rem 1rem; }
   .progress-card + .progress-card { margin-top: 1.6rem; }
   .progress-current { font-size: 1.2rem; }
