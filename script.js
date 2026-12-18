@@ -65,10 +65,7 @@ if (progressSection) {
   const dkPercent = dkGoal > 0 ? Math.min(100, Math.round((dkCurrent / dkGoal) * 100)) : 0;
 
   document.getElementById("dkCurrent").textContent = formatEuro(dkCurrent);
-  document.getElementById("dkGoal").textContent = formatEuro(dkGoal);
-  document.getElementById("dkPercent").textContent = dkPercent + " %";
   document.getElementById("dkLenderCount").textContent = dkLenders.toLocaleString("de-DE");
-  document.getElementById("dkAmountLeft").textContent = formatEuro(Math.max(0, dkGoal - dkCurrent));
 
   const dkBar = document.getElementById("dkBar");
   const dkWrap = document.getElementById("dkBarWrap");
