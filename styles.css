@@ -718,5 +718,7 @@ code {
   .progress-numbers { margin-bottom: 0.6rem; }
   .progress { height: 12px; }
   h1, h2, h3, p, .lead, .progress-label { overflow-wrap: break-word; }
+  .two-col > div:first-child { margin-left: 0; margin-top: 0; }
+  #kampagne { padding-top: 4.5rem; }
   .bank-details dd, code { overflow-wrap: anywhere; }
 }
