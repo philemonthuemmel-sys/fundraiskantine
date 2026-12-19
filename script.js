@@ -111,7 +111,7 @@ const amountButtons = document.querySelectorAll(".amount-btn");
 const freeWrap = document.getElementById("freeAmountWrap");
 const freeInput = document.getElementById("freeAmount");
 const paypalCta = document.getElementById("paypalCta");
-const paypalBase = "https://www.paypal.com/paypalme/fundraiskantine";
+const paypalBase = "https://www.paypal.com/paypalme/kantinenkampagne";
 
 function updatePaypalCta() {
   if (!paypalCta) return;
