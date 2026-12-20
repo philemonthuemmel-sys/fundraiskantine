@@ -66,6 +66,7 @@
           <label>E-Mail-Adresse *
             <input type="email" name="email" required>
           <input type="hidden" name="mailadresse">
+            <input type="hidden" name="summe">
           </label>
           <label>Telefon (freiwillig, für Rückfragen zur Lieferung)
             <input type="tel" name="telefon">
@@ -109,6 +110,10 @@
     rechne();
     document.getElementById("bestellung").addEventListener("submit", function () {
       document.querySelector('input[name="mailadresse"]').value = document.querySelector('input[name="email"]').value;
+      var t = 0; Object.keys(preise).forEach(function (id) { t += (parseInt(document.getElementById(id).value, 10) || 0) * preise[id]; });
+      var sb = t.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " EUR";
+      if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) sb += " + 1,15 EUR Porto";
+      document.querySelector('input[name="summe"]').value = sb;
     });
     document.getElementById("bestellung").addEventListener("submit", function (e) {
       var total = 0;
