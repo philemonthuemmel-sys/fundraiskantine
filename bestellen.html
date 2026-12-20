@@ -130,7 +130,7 @@
       var t = 0; Object.keys(preise).forEach(function (id) { t += (parseInt(document.getElementById(id).value, 10) || 0) * preise[id]; });
       var sb = t.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " EUR";
       var merchS = ["tshirt", "geschirrtuch", "kochschuerze", "basecap"].some(function (id) { return (parseInt(document.getElementById(id).value, 10) || 0) > 0; });
-      if (merchS) sb += " + 2,70 EUR Porto (Warensendung)"; else if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) sb += " + 1,15 EUR Porto (Brief)";
+      if (merchS) sb += " + 4,19 EUR Porto (DHL Päckchen)"; else if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) sb += " + 1,15 EUR Porto (Brief)";
       document.querySelector('input[name="summe"]').value = sb;
       var art = [];
       if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) art.push((parseInt(document.getElementById("marken").value, 10)) + "x Soli-Essenmarke(n)");
