@@ -101,7 +101,10 @@
         total += (parseInt(document.getElementById(id).value, 10) || 0) * preise[id];
       });
       var s = total.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " €";
-      if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) s += " + Porto";
+      var porto = 0;
+      var merch = ["tshirt", "geschirrtuch", "kochschuerze", "basecap"].some(function (id) { return (parseInt(document.getElementById(id).value, 10) || 0) > 0; });
+      if (merch) porto = 2.70; else if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) porto = 1.15;
+      if (porto) s += " + " + porto.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " € Porto";
       document.getElementById("summe").textContent = s;
     }
     document.querySelectorAll("input[type=number]").forEach(function (el) { el.addEventListener("input", rechne); });
@@ -112,7 +115,8 @@
       document.querySelector('input[name="mailadresse"]').value = document.querySelector('input[name="email"]').value;
       var t = 0; Object.keys(preise).forEach(function (id) { t += (parseInt(document.getElementById(id).value, 10) || 0) * preise[id]; });
       var sb = t.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " EUR";
-      if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) sb += " + 1,15 EUR Porto";
+      var merchS = ["tshirt", "geschirrtuch", "kochschuerze", "basecap"].some(function (id) { return (parseInt(document.getElementById(id).value, 10) || 0) > 0; });
+      if (merchS) sb += " + 2,70 EUR Porto (Warensendung)"; else if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) sb += " + 1,15 EUR Porto (Brief)";
       document.querySelector('input[name="summe"]').value = sb;
     });
     document.getElementById("bestellung").addEventListener("submit", function (e) {
