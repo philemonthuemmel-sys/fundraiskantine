@@ -11,9 +11,17 @@
     <div class="container narrow">
       <h1>Danke für deine Bestellung! 💜</h1>
       <p class="section-intro">Wir haben deine Bestellung erhalten und melden uns in den nächsten Tagen per E-Mail – mit Zahlungslink (PayPal) oder Kontodaten (Überweisung) und allen Details zum Versand.</p>
-      <p>Bei Fragen: <a href="mailto:kampagne-kantine@posteo.de">kampagne-kantine@posteo.de</a></p>
+      <p>Bei Fragen: <a href="href="#" data-mu="kampagne-kantine" data-md="posteo.de""><span data-mu="kampagne-kantine" data-md="posteo.de"></span></a></p>
       <p><a class="btn" href="index.html">Zurück zur Kampagne</a></p>
     </div>
   </main>
+
+<script>
+  (function(){
+    function e(el){ return el.getAttribute("data-mu") + "@" + el.getAttribute("data-md"); }
+    document.querySelectorAll("a[data-mu]").forEach(function(a){ a.href = "mailto:" + e(a); });
+    document.querySelectorAll("span[data-mu]").forEach(function(s){ s.textContent = e(s); });
+  })();
+</script>
 </body>
 </html>

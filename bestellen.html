@@ -88,7 +88,7 @@
         </div>
 
         <button class="btn" type="submit">Zahlungspflichtig bestellen</button>
-        <p class="hint">Mit dem Absenden stimmst du der Verarbeitung deiner Daten zur Auftragsabwicklung zu (siehe <a href="index.html#datenschutz">Datenschutzerklärung</a>). Keine Weitergabe an Dritte außer Zahlungsdienstleister und Versand. Lieber per E-Mail bestellen? Schreib uns an kampagne-kantine@posteo.de.</p>
+        <p class="hint">Mit dem Absenden stimmst du der Verarbeitung deiner Daten zur Auftragsabwicklung zu (siehe <a href="index.html#datenschutz">Datenschutzerklärung</a>). Keine Weitergabe an Dritte außer Zahlungsdienstleister und Versand. Lieber per E-Mail bestellen? Schreib uns an <span data-mu="kampagne-kantine" data-md="posteo.de"></span>.</p>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
         <input type="hidden" name="betreff" value="Neue Bestellung über die Website">
       </form>
@@ -96,11 +96,11 @@
   
     <div class="order-card" style="font-size:0.85rem">
       <h3>Anbieter &amp; Vertrag</h3>
-      <p>Anbieter: <strong>Nami e.&nbsp;V.</strong>, Dölitzer Straße 26, 04277 Leipzig, E-Mail: kampagne-kantine@posteo.de.
+      <p>Anbieter: <strong>Nami e.&nbsp;V.</strong>, Dölitzer Straße 26, 04277 Leipzig, E-Mail: <span data-mu="kampagne-kantine" data-md="posteo.de"></span>.
       Mit dem Klick auf &bdquo;Zahlungspflichtig bestellen&ldquo; gibst du ein verbindliches Angebot ab. Der Vertrag kommt mit unserer Bestätigung (Auto-Antwort-E-Mail) zustande; den Vertragstext (Artikel und Betrag) erhältst du mit dieser E-Mail gespeichert.</p>
       <h3>Widerrufsbelehrung</h3>
       <p><strong>Verbraucherinnen und Verbraucher haben ein vierzehntägiges Widerrufsrecht.</strong></p>
-      <p><strong>Widerrufsrecht:</strong> Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die vierzehntägige Frist beginnt mit dem Tag, an dem du oder ein von dir benannter Dritter, der nicht Beförderer ist, die Waren in Besitz genommen hast bzw. hat. Um dein Widerrufsrecht auszuüben, musst du uns (Nami e.&nbsp;V., Dölitzer Straße 26, 04277 Leipzig, kampagne-kantine@posteo.de) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das <a href="widerruf.html">Muster-Widerrufsformular</a> verwenden. Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.</p>
+      <p><strong>Widerrufsrecht:</strong> Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die vierzehntägige Frist beginnt mit dem Tag, an dem du oder ein von dir benannter Dritter, der nicht Beförderer ist, die Waren in Besitz genommen hast bzw. hat. Um dein Widerrufsrecht auszuüben, musst du uns (Nami e.&nbsp;V., Dölitzer Straße 26, 04277 Leipzig, <span data-mu="kampagne-kantine" data-md="posteo.de"></span>) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das <a href="widerruf.html">Muster-Widerrufsformular</a> verwenden. Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.</p>
       <p><strong>Folgen des Widerrufs:</strong> Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Lieferkosten (jedoch nicht die zusätzlichen Kosten, die sich daraus ergeben, dass du eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt hast), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast. Haben du verlangst, wir die Waren zurückzugeben, bevor wir die Zahlung zurückzahlt haben, so hast du die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem du uns über den Widerruf des Vertrags unterrichtest, an uns zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn du die Waren vor Ablauf der Frist von vierzehn Tagen absendest. Du trägst die unmittelbaren Kosten der Rücksendung.</p>
       <h3>Impressum &amp; Datenschutz</h3>
       <p>Vollständiges Impressum: <a href="index.html#impressum">zur Kampagnenseite</a>. Datenschutzerklärung: <a href="index.html#datenschutz">Datenschutz</a>.</p>
@@ -143,5 +143,13 @@
       if (total < 1) { e.preventDefault(); alert("Bitte wähle mindestens einen Artikel aus."); }
     });
   </script>
+
+<script>
+  (function(){
+    function e(el){ return el.getAttribute("data-mu") + "@" + el.getAttribute("data-md"); }
+    document.querySelectorAll("a[data-mu]").forEach(function(a){ a.href = "mailto:" + e(a); });
+    document.querySelectorAll("span[data-mu]").forEach(function(s){ s.textContent = e(s); });
+  })();
+</script>
 </body>
 </html>
