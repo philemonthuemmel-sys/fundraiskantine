@@ -103,7 +103,7 @@
       var s = total.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " €";
       var porto = 0;
       var merch = ["tshirt", "geschirrtuch", "kochschuerze", "basecap"].some(function (id) { return (parseInt(document.getElementById(id).value, 10) || 0) > 0; });
-      if (merch) porto = 2.70; else if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) porto = 1.15;
+      if (merch) porto = 4.19; else if ((parseInt(document.getElementById("marken").value, 10) || 0) > 0) porto = 1.15;
       if (porto) s += " + " + porto.toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " € Porto";
       document.getElementById("summe").textContent = s;
     }
